@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0410">
+<title>Аленка солнышко…</title>
+<style>
+:root {
+  --bg: #0b0410;
+  --pink: #ff7eb6;
+  --gold: #ffd9a0;
+  --text: #f6e9f1;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: radial-gradient(1200px 700px at 50% -10%, #2a0f3a 0%, var(--bg) 60%);
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  overflow-x: hidden;
+}
+
+/* лепестки на фоне */
+#petals {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+section {
+  position: relative;
+  z-index: 1;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 80px 22px;
+}
+
+/* ---------- шапка ---------- */
+.hero {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.hero h1 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: .02em;
+}
+.hero h1 span {
+  display: block;
+  background: linear-gradient(90deg, var(--pink), var(--gold), var(--pink));
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 6s linear infinite, appear 1.8s ease both;
+  filter: drop-shadow(0 0 18px rgba(255, 126, 182, .45));
+}
+.hero h1 .a { font-size: clamp(3.6rem, 21vw, 8rem); }
+.hero h1 .b { font-size: clamp(2.6rem, 14vw, 5.4rem); animation-delay: 0s, .5s; }
+.hero p {
+  margin: 26px 0 0;
+  opacity: .75;
+  font-size: 1.05rem;
+  animation: appear 2s 1.2s ease both;
+}
+.down {
+  position: absolute;
+  bottom: 34px;
+  font-size: .95rem;
+  opacity: .6;
+  animation: bounce 2s infinite;
+}
+@keyframes shine { to { background-position: 200% 0; } }
+@keyframes appear { from { opacity: 0; transform: translateY(22px); filter: blur(10px); } }
+@keyframes fadein {
+  from { opacity: 0; transform: translateY(22px); filter: blur(10px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes bounce { 50% { transform: translateY(8px); } }
+
+/* ---------- карточки ---------- */
+h2 {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.8rem, 7vw, 2.6rem);
+  margin: 0 0 28px;
+  text-align: center;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+.card {
+  display: block;
+  padding: 28px 24px;
+  border-radius: 24px;
+  color: inherit;
+  text-decoration: none;
+  background: linear-gradient(160deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, .03));
+  border: 1px solid rgba(255, 255, 255, .12);
+  backdrop-filter: blur(6px);
+  transition: transform .3s, border-color .3s, box-shadow .3s;
+}
+.card:hover, .card:active {
+  transform: translateY(-6px);
+  border-color: rgba(255, 126, 182, .6);
+  box-shadow: 0 14px 40px rgba(255, 126, 182, .18);
+}
+.card .ico { font-size: 2.6rem; }
+.card h3 { margin: 14px 0 8px; font-size: 1.4rem; }
+.card p { margin: 0 0 16px; opacity: .75; line-height: 1.45; }
+.card b { color: var(--pink); font-weight: 600; }
+
+/* ---------- сообщение ---------- */
+.letter { text-align: center; }
+#open {
+  font: inherit;
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: #fff;
+  background: linear-gradient(135deg, #ff2e9a, #7a2bff);
+  border: 0;
+  border-radius: 999px;
+  padding: 18px 34px;
+  cursor: pointer;
+  box-shadow: 0 0 40px rgba(255, 46, 154, .5);
+  animation: pulse 1.3s infinite ease-in-out;
+  transition: opacity .5s, transform .5s;
+}
+#open.gone { opacity: 0; transform: scale(.6); pointer-events: none; position: absolute; }
+@keyframes pulse { 50% { transform: scale(1.07); } }
+#msg {
+  display: none;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: clamp(2.1rem, 10vw, 4rem);
+  line-height: 1.2;
+}
+#msg.show { display: block; }
+#msg span {
+  display: block;
+  opacity: 0;
+  color: #ffd3ea;
+  text-shadow: 0 0 14px rgba(255, 126, 182, .8), 0 0 40px rgba(255, 126, 182, .5);
+  animation: fadein 1.2s ease forwards;
+}
+#msg span:nth-child(2) { animation-delay: .7s; }
+#msg span:nth-child(3) { animation-delay: 1.4s; }
+
+/* вылетающие смайлики */
+.fly {
+  position: fixed;
+  bottom: -50px;
+  z-index: 5;
+  pointer-events: none;
+  animation: rise linear forwards;
+}
+@keyframes rise { to { transform: translateY(-115vh) rotate(50deg); opacity: 0; } }
+
+footer {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 40px 20px calc(50px + env(safe-area-inset-bottom, 0px));
+  opacity: .5;
+  font-size: .9rem;
+}
+
+/* появление при прокрутке */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s, transform .9s; }
+.reveal.in { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+<canvas id="petals"></canvas>
+
+<section class="hero">
+  <h1><span class="a">Аленка</span><span class="b">солнышко…</span></h1>
+  <p>тут для тебя кое-что есть</p>
+  <div class="down">листай ↓</div>
+</section>
+
+<section id="pages">
+  <h2 class="reveal">Загляни</h2>
+  <div class="grid">
+    <a class="card reveal" href="sakura.html">
+      <div class="ico">🌸</div>
+      <h3>Сакура</h3>
+      <p>Дерево, которое растёт из букв и расцветает прямо на глазах.</p>
+      <b>открыть →</b>
+    </a>
+    <a class="card reveal" href="forest.html">
+      <div class="ico">🐎</div>
+      <h3>Лес</h3>
+      <p>Ночной лес под дождём. Покатайся на лошади и собери яблочки.</p>
+      <b>открыть →</b>
+    </a>
+  </div>
+</section>
+
+<section class="letter">
+  <h2 class="reveal">И ещё</h2>
+  <button id="open" class="reveal">нажми сюда</button>
+  <div id="msg">
+    <span>Аленчик,</span>
+    <span>хватит какать,</span>
+    <span>я скучаю 💖</span>
+  </div>
+</section>
+
+<footer>сделано для Аленки</footer>
+
+<script>
+// ----- лепестки -----
+var canvas = document.getElementById('petals');
+var g = canvas.getContext('2d');
+var w, h;
+var petals = [];
+
+function resize() {
+  w = canvas.width = window.innerWidth;
+  h = canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resize);
+resize();
+
+function newPetal(anywhere) {
+  return {
+    x: Math.random() * w,
+    y: anywhere ? Math.random() * h : -20,
+    size: 5 + Math.random() * 9,
+    speed: 0.4 + Math.random() * 0.9,
+    phase: Math.random() * Math.PI * 2,
+    angle: Math.random() * Math.PI * 2,
+    spin: (Math.random() - 0.5) * 0.03,
+    hue: 330 + Math.random() * 25
+  };
+}
+
+var count = w < 600 ? 32 : 55;
+for (var i = 0; i < count; i++) petals.push(newPetal(true));
+
+function tick() {
+  g.clearRect(0, 0, w, h);
+  petals.forEach(function (p, i) {
+    p.y += p.speed;
+    p.phase += 0.02;
+    p.x += Math.sin(p.phase) * 0.6;
+    p.angle += p.spin;
+    if (p.y > h + 20) petals[i] = newPetal(false);
+
+    g.save();
+    g.translate(p.x, p.y);
+    g.rotate(p.angle);
+    g.fillStyle = 'hsla(' + p.hue + ', 85%, 75%, 0.6)';
+    g.beginPath();
+    g.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
+    g.fill();
+    g.restore();
+  });
+  requestAnimationFrame(tick);
+}
+tick();
+
+// ----- появление блоков при прокрутке -----
+var io = new IntersectionObserver(function (entries) {
+  entries.forEach(function (e) {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.2 });
+document.querySelectorAll('.reveal').forEach(function (el, i) {
+  el.style.transitionDelay = (i % 3) * 0.12 + 's';
+  io.observe(el);
+});
+
+// ----- сообщение -----
+var openBtn = document.getElementById('open');
+var msg = document.getElementById('msg');
+
+function confetti() {
+  var set = ['💖', '💩', '🌸', '✨', '🥺', '🍎'];
+  for (var i = 0; i < 36; i++) {
+    var s = document.createElement('span');
+    s.className = 'fly';
+    s.textContent = set[i % set.length];
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.fontSize = (18 + Math.random() * 26) + 'px';
+    s.style.animationDuration = (2.5 + Math.random() * 2.5) + 's';
+    s.style.animationDelay = (Math.random() * 0.8) + 's';
+    document.body.appendChild(s);
+    setTimeout(function (el) { el.remove(); }, 6500, s);
+  }
+}
+
+openBtn.addEventListener('click', function () {
+  openBtn.classList.add('gone');
+  msg.classList.add('show');
+  confetti();
+  if (navigator.vibrate) navigator.vibrate([100, 50, 150]);
+});
+</script>
+</body>
+</html>
